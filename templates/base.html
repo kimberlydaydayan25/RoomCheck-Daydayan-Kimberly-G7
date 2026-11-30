@@ -47,6 +47,10 @@
     .btn-light { background: rgba(255,255,255,0.18); padding: 8px 14px; font-size: 0.9rem; }
     .btn-light:hover { background: rgba(255,255,255,0.3); }
     .container { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+    .messages { list-style: none; max-width: 960px; margin: 16px auto 0; padding: 0 20px; }
+    .messages li { padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; }
+    .messages .success { background: #e8f6ee; color: #1b6e3c; }
+    .messages .error { background: #fdecec; color: #b42318; }
     @media (max-width: 600px) { .navbar { padding: 12px 16px; } }
   </style>
   {% block extra_css %}{% endblock %}
@@ -73,7 +77,7 @@
   </ul>
   {% endif %}
 
-  
+
   {% block content %}{% endblock %}
 </body>
 </html>
