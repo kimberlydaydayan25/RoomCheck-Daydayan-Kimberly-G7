@@ -5,7 +5,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
-from .forms import RegistrationForm
+from .forms import ProfileForm, RegistrationForm
 from .models import Profile
 
 
@@ -60,9 +60,18 @@ def instructor_dashboard(request):
     return render(request, "rooms/instructor_dashboard.html")
 
 
-
-
-
+@login_required
+def profile(request):
+    # Always the logged-in user's own profile: no id in the URL, so nobody can open another user's.
+    profile_obj, _ = Profile.objects.get_or_create(user=request.user)
+    form = ProfileForm(request.POST if request.method == "POST" else None, instance=profile_obj)
+    if request.method == "POST":
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Profile updated.")
+            return redirect("profile")
+        messages.error(request, "Please fix the errors below.")
+    return render(request, "rooms/profile.html", {"form": form, "profile": profile_obj})
 
 
 

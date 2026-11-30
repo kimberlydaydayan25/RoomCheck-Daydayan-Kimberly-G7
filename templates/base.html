@@ -61,6 +61,7 @@
     <a class="brand" href="{% url 'dashboard' %}">RoomCheck</a>
     {% if user.is_authenticated %}
     <div class="nav-right">
+      <a href="{% url 'profile' %}" style="color:#fff;text-decoration:none">Profile</a>
       <span>{{ user.get_full_name|default:user.username }}</span>
       <form method="post" action="{% url 'logout' %}" style="margin:0">
         {% csrf_token %}
