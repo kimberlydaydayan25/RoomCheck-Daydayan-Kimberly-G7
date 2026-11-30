@@ -13,6 +13,10 @@ urlpatterns = [
     path("schedules/add/", views.schedule_create, name="schedule_create"),
     path("schedules/<int:pk>/edit/", views.schedule_edit, name="schedule_edit"),
     path("schedules/<int:pk>/delete/", views.schedule_delete, name="schedule_delete"),
+    path("rooms/", views.room_list, name="room_list"),
+    path("rooms/add/", views.room_create, name="room_create"),
+    path("rooms/<int:pk>/edit/", views.room_edit, name="room_edit"),
+    path("rooms/<int:pk>/delete/", views.room_delete, name="room_delete"),
 ]
 
 

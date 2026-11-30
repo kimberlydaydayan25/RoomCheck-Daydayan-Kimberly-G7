@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete room | RoomCheck{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px">
+  <h2>Delete room?</h2>
+  <p>{{ room.name }}{% if room.building %} ({{ room.building }}){% endif %}, capacity {{ room.capacity }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn">Yes, delete</button>
+    <a class="btn" href="{% url 'room_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

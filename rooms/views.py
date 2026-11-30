@@ -3,11 +3,11 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q
+from django.db.models import ProtectedError, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import ProfileForm, RegistrationForm, ScheduleForm
-from .models import ClassSchedule, Profile
+from .forms import ProfileForm, RegistrationForm, RoomForm, ScheduleForm
+from .models import ClassSchedule, Profile, Room
 
 
 def get_role(user):
@@ -131,7 +131,51 @@ def schedule_delete(request, pk):
     return render(request, "rooms/schedule_confirm_delete.html", {"schedule": schedule})
 
 
+@login_required
+def room_list(request):
+    context = {
+        "rooms": Room.objects.all(),
+        "is_instructor": get_role(request.user) == Profile.INSTRUCTOR,
+    }
+    return render(request, "rooms/room_list.html", context)
 
+
+@role_required(Profile.INSTRUCTOR)
+def room_create(request):
+    form = RoomForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST":
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Room added.")
+            return redirect("room_list")
+        messages.error(request, "Please fix the errors below.")
+    return render(request, "rooms/room_form.html", {"form": form, "title": "Add room"})
+
+
+@role_required(Profile.INSTRUCTOR)
+def room_edit(request, pk):
+    room = get_object_or_404(Room, pk=pk)
+    form = RoomForm(request.POST if request.method == "POST" else None, instance=room)
+    if request.method == "POST":
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Room updated.")
+            return redirect("room_list")
+        messages.error(request, "Please fix the errors below.")
+    return render(request, "rooms/room_form.html", {"form": form, "title": "Edit room"})
+
+
+@role_required(Profile.INSTRUCTOR)
+def room_delete(request, pk):
+    room = get_object_or_404(Room, pk=pk)
+    if request.method == "POST":
+        try:
+            room.delete()
+            messages.success(request, "Room deleted.")
+        except ProtectedError:
+            messages.error(request, "This room has schedules and cannot be deleted.")
+        return redirect("room_list")
+    return render(request, "rooms/room_confirm_delete.html", {"room": room})
 
 
 
