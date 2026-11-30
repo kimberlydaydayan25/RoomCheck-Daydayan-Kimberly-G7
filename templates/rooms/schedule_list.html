@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Class Schedules | RoomCheck{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Class Schedules</h2>
+  <form method="get" style="margin:12px 0">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search room, course code or subject" style="padding:10px;width:320px;max-width:100%">
+    <button type="submit" class="btn">Search</button>
+    {% if is_instructor %}<a class="btn" href="{% url 'schedule_create' %}">+ Add schedule</a>{% endif %}
+  </form>
+  <table style="width:100%;border-collapse:collapse">
+    <tr style="text-align:left;border-bottom:2px solid #ddd">
+      <th>Room</th><th>Day</th><th>Time</th><th>Course</th><th>Subject</th><th>Instructor</th><th></th>
+    </tr>
+    {% for s in schedules %}
+    <tr style="border-bottom:1px solid #eee">
+      <td>{{ s.room }}</td>
+      <td>{{ s.get_day_display }}</td>
+      <td>{{ s.start_time|time:"g:i A" }} - {{ s.end_time|time:"g:i A" }}</td>
+      <td>{{ s.course_code }}</td>
+      <td>{{ s.subject }}</td>
+      <td>{{ s.instructor.get_full_name|default:s.instructor.username }}</td>
+      <td>
+        {% if is_instructor and s.instructor_id == request.user.id %}
+        <a href="{% url 'schedule_edit' s.pk %}">Edit</a> |
+        <a href="{% url 'schedule_delete' s.pk %}">Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" style="padding:16px">No schedules found.</td></tr>
+    {% endfor %}
+  </table>
+  <p style="margin-top:16px"><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+</div>
+{% endblock %}
