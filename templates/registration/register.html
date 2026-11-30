@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Register | RoomCheck{% endblock %}
+{% block nav %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 20px; }
+  .card-form { background: var(--card); width: 100%; max-width: 460px; padding: 32px; border-radius: 14px; border: 1px solid var(--border); }
+  .card-form h1 { margin: 0 0 20px; text-align: center; color: var(--primary); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .9rem; }
+  .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+  .help { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+  .errorlist { list-style: none; margin: 4px 0 0; padding: 0; color: #b42318; font-size: .85rem; }
+  .card-form .btn { width: 100%; }
+  .alt { text-align: center; margin-top: 16px; font-size: .9rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="card-form">
+    <h1>Create account</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <p class="alt">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}
