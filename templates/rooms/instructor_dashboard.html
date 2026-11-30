@@ -1,6 +1,41 @@
 {% extends "base.html" %}
 {% block title %}Instructor Dashboard | RoomCheck{% endblock %}
 
+{% block content %}
+<div class="container">
+  <div class="welcome" style="margin-bottom: 24px;">
+    <h2>Instructor Dashboard</h2>
+    <p>Welcome back, {{ user.first_name|default:user.username }}!</p>
+  </div>
+
+  <div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+    <div class="card" style="background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;">
+      <h4 style="margin: 0 0 8px; font-size: 1.05rem;">Class Schedules</h4>
+      <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.92rem;">Add, edit, or delete your assigned classes.</p>
+      <a class="btn" href="{% url 'schedule_list' %}">Manage Schedules</a>
+    </div>
+    
+    <div class="card" style="background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;">
+      <h4 style="margin: 0 0 8px; font-size: 1.05rem;">My Profile</h4>
+      <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.92rem;">Update your contact information.</p>
+      <a class="btn" href="{% url 'profile' %}">Open Profile</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+<!-- {% extends "base.html" %}
+{% block title %}Instructor Dashboard | RoomCheck{% endblock %}
+
 {% block extra_css %}
 <style>
   .welcome h2 { margin: 0 0 4px; font-size: 1.7rem; }
@@ -56,4 +91,4 @@
     </div>
   </div>
 </div>
-{% endblock %}
+{% endblock %} -->

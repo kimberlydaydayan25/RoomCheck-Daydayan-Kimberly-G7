@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | RoomCheck{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px">
+  <h2>{{ title }}</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div style="margin-bottom:14px">
+      <label for="{{ field.id_for_label }}"><strong>{{ field.label }}</strong></label><br>
+      {{ field }}
+      <div style="color:#b42318;font-size:.85rem">{{ field.errors }}</div>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn">Save</button>
+    <a class="btn" href="{% url 'schedule_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

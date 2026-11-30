@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete schedule | RoomCheck{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px">
+  <h2>Delete schedule?</h2>
+  <p>{{ schedule.course_code }} in {{ schedule.room }} on {{ schedule.get_day_display }}, {{ schedule.start_time|time:"g:i A" }} - {{ schedule.end_time|time:"g:i A" }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn">Yes, delete</button>
+    <a class="btn" href="{% url 'schedule_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
