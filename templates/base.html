@@ -47,6 +47,10 @@
     .btn-light { background: rgba(255,255,255,0.18); padding: 8px 14px; font-size: 0.9rem; }
     .btn-light:hover { background: rgba(255,255,255,0.3); }
     .container { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+    .messages { list-style: none; max-width: 960px; margin: 16px auto 0; padding: 0 20px; }
+    .messages li { padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; }
+    .messages .success { background: #e8f6ee; color: #1b6e3c; }
+    .messages .error { background: #fdecec; color: #b42318; }
     @media (max-width: 600px) { .navbar { padding: 12px 16px; } }
   </style>
   {% block extra_css %}{% endblock %}
@@ -57,6 +61,7 @@
     <a class="brand" href="{% url 'dashboard' %}">RoomCheck</a>
     {% if user.is_authenticated %}
     <div class="nav-right">
+      <a href="{% url 'profile' %}" style="color:#fff;text-decoration:none">Profile</a>
       <span>{{ user.get_full_name|default:user.username }}</span>
       <form method="post" action="{% url 'logout' %}" style="margin:0">
         {% csrf_token %}
@@ -73,7 +78,7 @@
   </ul>
   {% endif %}
 
-  
+
   {% block content %}{% endblock %}
 </body>
 </html>

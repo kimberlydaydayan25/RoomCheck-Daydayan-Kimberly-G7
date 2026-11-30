@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My Profile | RoomCheck{% endblock %}
+
+{% block extra_css %}
+<style>
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+  .info { color: var(--muted); margin: 0 0 20px; line-height: 1.7; }
+  .info strong { color: var(--text); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .9rem; }
+  .field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+  .errorlist { list-style: none; margin: 4px 0 0; padding: 0; color: #b42318; font-size: .85rem; }
+  .row { display: flex; gap: 10px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px">
+  <h2>My Profile</h2>
+  <div class="panel">
+    <p class="info">
+      ID number: <strong>{{ profile.user.username }}</strong><br>
+      Role: <strong>{{ profile.get_role_display }}</strong>
+    </p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {{ field.errors }}
+      </div>
+      {% endfor %}
+      <div class="row">
+        <button type="submit" class="btn">Save changes</button>
+        <a class="btn btn-light" style="background:#eef1fd;color:var(--primary)" href="{% url 'dashboard' %}">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
