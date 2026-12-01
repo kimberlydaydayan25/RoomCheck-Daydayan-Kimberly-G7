@@ -51,8 +51,8 @@ Instructors manage classrooms and class schedules, and students look up which cl
 
 | Role | ID number | Password |
 | --- | --- | --- |
-| Student | (your student test ID) | (test password) |
-| Instructor | (your instructor test ID) | (test password) |
+| Student | 16-0000-001 | RoomCheck |
+| Instructor | 16-0000-002 | CheckRoom |
 
 ## Setup Steps
 
