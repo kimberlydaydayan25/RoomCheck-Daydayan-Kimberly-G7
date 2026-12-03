@@ -3,6 +3,7 @@ import re
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.db import transaction
 
 from .models import ClassSchedule, Profile, Room
 
@@ -31,6 +32,7 @@ class RegistrationForm(UserCreationForm):
             raise forms.ValidationError("An account with this email already exists.")
         return email
 
+    @transaction.atomic
     def save(self, commit=True):
         user = super().save(commit=commit)
         if commit:
@@ -59,7 +61,9 @@ class ProfileForm(forms.ModelForm):
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
-        taken = User.objects.filter(email__iexact=email).exclude(pk=self.instance.user_id)
+        taken = User.objects.filter(email__iexact=email).exclude(
+            pk=self.instance.user_id
+        )
         if taken.exists():
             raise forms.ValidationError("That email is used by another account.")
         return email
@@ -67,9 +71,12 @@ class ProfileForm(forms.ModelForm):
     def clean_contact_number(self):
         number = self.cleaned_data["contact_number"].strip()
         if number and not number.replace("+", "").replace("-", "").replace(" ", "").isdigit():
-            raise forms.ValidationError("Enter a valid contact number (digits, +, - and spaces only).")
+            raise forms.ValidationError(
+                "Enter a valid contact number (digits, +, - and spaces only)."
+            )
         return number
 
+    @transaction.atomic
     def save(self, commit=True):
         profile = super().save(commit=commit)
         user = profile.user
@@ -119,24 +126,17 @@ class ScheduleForm(forms.ModelForm):
         data = super().clean()
         start, end = data.get("start_time"), data.get("end_time")
         room, day = data.get("room"), data.get("day")
-        
+
         if start and end and end <= start:
             raise forms.ValidationError("End time must be after start time.")
-            
+
         if start and end and room is not None and day is not None:
             clash = ClassSchedule.objects.filter(
                 room=room, day=day, start_time__lt=end, end_time__gt=start
             ).exclude(pk=self.instance.pk)
             if clash.exists():
-                raise forms.ValidationError("That room is already booked at that time.")
-                
+                raise forms.ValidationError(
+                    "That room is already booked at that time."
+                )
+
         return data
-
-
-
-
-
-
-
-
-

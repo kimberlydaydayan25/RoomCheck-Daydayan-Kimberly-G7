@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import F, Q
 
 
 class Profile(models.Model):
@@ -24,7 +26,9 @@ class Profile(models.Model):
 class Room(models.Model):
     name = models.CharField(max_length=50, unique=True)
     building = models.CharField(max_length=100, blank=True)
-    capacity = models.PositiveIntegerField(default=30)
+    capacity = models.PositiveIntegerField(
+        default=30, validators=[MinValueValidator(1), MaxValueValidator(500)]
+    )
 
     class Meta:
         ordering = ["name"]
@@ -49,20 +53,12 @@ class ClassSchedule(models.Model):
 
     class Meta:
         ordering = ["day", "start_time"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(end_time__gt=F("start_time")),
+                name="schedule_end_after_start",
+            )
+        ]
 
     def __str__(self):
         return f"{self.course_code} - {self.room} ({self.get_day_display()})"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
