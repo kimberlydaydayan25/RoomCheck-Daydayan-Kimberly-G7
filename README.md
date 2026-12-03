@@ -51,8 +51,8 @@ Instructors manage classrooms and class schedules, and students look up which cl
 
 | Role | ID number | Password |
 | --- | --- | --- |
-| Student | 16-0000-001 | RoomCheck |
-| Instructor | 16-0000-002 | CheckRoom |
+| Student | 16-0837-450 | RoomCheck |
+| Instructor | 16-0000-001 | CheckRoom |
 
 ## Setup Steps
 
@@ -112,3 +112,12 @@ Instructors manage classrooms and class schedules, and students look up which cl
 
 - The `.env` file is not committed to the repository. Never share your database password or secret key.
 - The project uses Supabase (PostgreSQL), not SQLite.
+
+
+## Running Tests
+
+Run the automated tests with the isolated test settings:
+
+```bash
+python manage.py test --settings=config.test_settings
+```
