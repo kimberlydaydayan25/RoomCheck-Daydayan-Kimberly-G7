@@ -47,7 +47,27 @@ Instructors manage classrooms and class schedules, and students look up which cl
 | Rooms | `/rooms/` | Students, Instructors |
 | Add / edit / delete room | `/rooms/add/`, `/rooms/<id>/edit/`, `/rooms/<id>/delete/` | Instructors |
 
-## Test Accounts
+## Deployment
+
+- **Live application:** [RoomCheck on Render](https://roomcheck-daydayan-kimberly-g7.onrender.com)
+- **Final SRS:** [RoomCheck Final SRS](docs/RoomCheck-Daydayan-Kimberly-G7-SRS.pdf)
+- **Hosting:** Render web service deployed from the main branch.
+- **Database:** Hosted PostgreSQL through Supabase.
+- **Static files:** Collected during the Render build and served with WhiteNoise.
+- **Production settings:** SECRET_KEY, DEBUG=False, and DATABASE_URL are configured in Render environment settings. Production secrets are not stored in this repository.
+
+### Deployment steps
+
+1. Merge the reviewed release changes into main; the Render Blueprint deploys that branch.
+2. In Render, provide the Supabase PostgreSQL connection string as DATABASE_URL; let Render generate SECRET_KEY and set DEBUG to False.
+3. Render installs packages from requirements.txt, runs collectstatic --no-input, and applies database migrations.
+4. Render starts the application with gunicorn config.wsgi:application.
+5. Open the public HTTPS deployment and verify the role accounts, room and schedule pages, and custom error handling.
+
+## Test Accounts (demonstration only)
+
+Use these accounts only for evaluation. Passwords are test passwords, not personal passwords.
+
 
 | Role | ID number | Password |
 | --- | --- | --- |
